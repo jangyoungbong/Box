@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Healing 마운틴 캠핑장</title>
+<style>
+  .star-container {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+  }
+  .star {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation-name: twinkle;
+    animation-iteration-count: infinite;
+    animation-timing-function: ease-in-out;
+    background: #fff;
+    box-shadow: 0 0 4px 2px rgba(255,255,255,0.7);
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.8; }
+    50% { opacity: 0.2; }
+  }
+
+  body {
+    background: #212149;
+    margin: 0; font-family: Arial, sans-serif; color: #333;
+  }
+  a { text-decoration: none; }
+
+  header {
+    background: white;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    padding: 15px 40px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  .header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .logo-area { display: flex; align-items: center; gap: 10px; }
+  .logo-area img { height: 60px; width: auto; }
+  .logo-area h3 { color: #087f23; font-weight: 700; font-size: 1.8rem; margin: 0; }
+
+  nav ul.main-nav {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  nav ul.main-nav li a {
+    color: #333;
+    font-weight: 600;
+    font-size: 1.1rem;
+    position: relative;
+    padding: 5px 0;
+    transition: color 0.3s ease;
+  }
+  nav ul.main-nav li a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 2px;
+    width: 0%;
+    background: #087f23;
+    transition: width 0.3s ease;
+  }
+  nav ul.main-nav li a:hover { color: #087f23; }
+  nav ul.main-nav li a:hover::after { width: 100%; }
+
+  .auth-buttons a {
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    cursor: pointer;
+    user-select: none;
+  }
+  .login-btn {
+    background: transparent;
+    border: 2px solid #087f23;
+    color: #087f23;
+  }
+  .login-btn:hover {
+    background: #087f23;
+    color: white;
+  }
+  .signup-btn {
+    background: #087f23;
+    color: white;
+    border: 2px solid #087f23;
+    margin-left: 10px;
+  }
+  .signup-btn:hover {
+    background: #065d1a;
+    border-color: #065d1a;
+  }
+
+  @media (max-width: 768px) {
+    .header-container {
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    nav ul.main-nav { justify-content: center; }
+    .auth-buttons { justify-content: center; }
+  }
+
+  .info-section { padding: 60px 20px; max-width: 1200px; margin: 0 auto; }
+  .info-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    margin-bottom: 60px;
+    flex-wrap: wrap;
+  }
+  .info-text { flex: 1; color: white; min-width: 280px; }
+  .info-text .subtitle { color: grey; font-size: 0.9rem; margin-bottom: 5px; }
+  .info-text h1, .info-text h2 { font-size: 1.8rem; margin: 0 0 10px; }
+  .info-text p { font-size: 1rem; color: white; margin-bottom: 20px; line-height: 1.6; }
+  .learn-more { color: gray; font-weight: bold; transition: color 0.3s; }
+  .learn-more:hover { color: #087f23; }
+  .info-image { flex: 1; min-width: 300px; }
+  .info-image img { width: 100%; height: auto; border-radius: 10px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); border: 4px solid white; }
+
+  #about { padding: 60px 20px; text-align: center; color: white; }
+  .slider-container { position: relative; max-width: 1200px; margin: 0 auto; overflow: hidden; }
+  .slider { display: flex; height: 300px; transition: transform 0.5s ease-in-out; }
+  .slider img { width: calc(100% / 3); flex-shrink: 0; padding: 10px; box-sizing: border-box; gap: 10px; border-radius: 10px; }
+  .arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 40px;
+    color: white;
+    padding: 10px;
+    cursor: pointer;
+    border-radius: 6px;
+    user-select: none;
+    z-index: 10;
+    opacity: 0.7;
+    transition: opacity 0.3s, background-color 0.3s;
+  }
+  .arrow:hover { opacity: 1; background-color: rgba(0,0,0,0.3); }
+  .arrow.left { left: 10px; }
+  .arrow.right { right: 10px; }
+
+  #features {
+    padding: 60px 20px;
+    background: #fafafa;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    max-width: 1140px;
+    margin: 0 auto;
+  }
+  .feature-box {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    text-align: center;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    cursor: default;
+  }
+  .feature-box:hover {
+    background-color: #e8f5e9;
+    box-shadow: 0 6px 15px rgba(0,127,35,0.3);
+  }
+
+  #reservation { text-align: center; padding: 40px 20px; }
+  #reservation button {
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    background: #ff7f50;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  #reservation button:hover { background: #e96b3f; }
+
+  footer {
+    background: #333;
+    color: #ddd;
+    padding: 30px 20px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  footer a { color: #ddd; text-decoration: none; margin-left: 10px; }
+
+  .modal-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+  }
+  .modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 400px;
+    position: relative;
+    animation: fadeIn 0.3s ease;
+  }
+  .modal-close { position: absolute; top: 15px; right: 15px; background: none; border: none; font-size: 1.5rem; cursor: pointer; }
+  .modal-tabs { display: flex; justify-content: space-around; margin-bottom: 20px; }
+  .modal-tabs button { flex: 1; padding: 10px; font-weight: bold; background: #f0f0f0; border: none; cursor: pointer; }
+  .modal-tabs button.active { background: #087f23; color: white; }
+  .tab-content form { display: flex; flex-direction: column; gap: 15px; }
+  .tab-content input { padding: 10px; border: 1px solid #ccc; border-radius: 6px; }
+  .tab-content button[type="submit"] { padding: 10px; background: #087f23; color: white; border: none; border-radius: 6px; cursor: pointer; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+
+  .side-banner {
+    position: fixed;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    background: linear-gradient(to bottom, #087f23, #4caf50);
+    border-radius: 10px 0 0 10px;
+    box-shadow: -2px 2px 10px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    z-index: 200;
+    width: 160px;
+    font-family: 'Segoe UI', sans-serif;
+  }
+  .side-banner a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 18px;
+    color: white;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+  }
+  .side-banner a:hover { background-color: rgba(255, 255, 255, 0.1); padding-left: 24px; }
+  .side-banner a:last-child { border-bottom: none; }
+  .side-banner a i { font-size: 18px; }
+  @media (max-width: 768px) { .side-banner { display: none; } }
+
+  .side-panel-content {
+    position: fixed;
+    top: 50%;
+    right: 180px;
+    transform: translateY(-50%);
+    width: 350px;
+    background: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: -4px 4px 15px rgba(0, 0, 0, 0.2);
+    z-index: 199;
+    display: none;
+    font-family: 'Segoe UI', sans-serif;
+  }
+  .side-panel-content h3 { margin-top: 0; color: #087f23; margin-bottom: 15px; }
+  .side-panel-content ul { list-style: disc inside; padding-left: 0; margin: 0; }
+  .side-panel-content p { margin-bottom: 10px; }
+  .panel-item { display: none; }
+  .panel-item.active { display: block; }
+  @media (max-width: 768px) { .side-panel-content { display: none !important; } }
+</style>
+</head>
+<body>
+<div class="star-container"></div>
+
+<header>
+  <div class="header-container">
+    <div class="logo-area">
+      <img src="image/캠핑장_로고.png" alt="로고" />
+      <h3>Healing 마운틴 캠핑장</h3>
+    </div>
+    <nav>
+      <ul class="main-nav">
+        <li><a href="#about">소개</a></li>
+        <li><a href="#features">시설</a></li>
+        <li><a href="#reservation">예약</a></li>
+      </ul>
+    </nav>
+    <div class="auth-buttons">
+      <a href="javascript:void(0)" class="login-btn" onclick="openModal('login')">로그인</a>
+      <a href="javascript:void(0)" class="signup-btn" onclick="openModal('signup')">회원가입</a>
+    </div>
+  </div>
+</header>
+
+<section class="info-section">
+  <div class="info-box">
+    <div class="info-text">
+      <p class="subtitle">natural</p>
+      <h1>자연속 나만의 캠핑장</h1>
+      <p>자연을 담은 힐링과 여유가 여기 있습니다</p>
+      <a href="#" class="learn-more">LEARN MORE &nbsp; &raquo;</a>
+    </div>
+    <div class="info-image"><img src="image/데크.jpg" alt="데크" /></div>
+  </div>
+  <div class="info-box">
+    <div class="info-image"><img src="image/abc.jpg" alt="바베큐" /></div>
+    <div class="info-text">
+      <p class="subtitle">Barbecue</p>
+      <h2>바베큐</h2>
+      <p>자연 속에서 위치한 Healing에서의 하룻밤은<br />그동안 지친 몸과 마음에 재충전을 선사합니다.</p>
+      <a href="#" class="learn-more">LEARN MORE &nbsp; &raquo;</a>
+    </div>
+  </div>
+  <div class="info-box">
+    <div class="info-text">
+      <p class="subtitle">With</p>
+      <h1>With Pet</h1>
+      <p>사랑하는 반려동물과 잊지못할 추억을 만드세요.</p>
+      <a href="#" class="learn-more">LEARN MORE &nbsp; &raquo;</a>
+    </div>
+    <div class="info-image"><img src="image/pet.jpg" alt="반려동물" /></div>
+  </div>
+</section>
+
+<section id="about">
+  <h2>우리의 이야기</h2>
+  <p>강가와 맞닿은 데크에서 캠핑하며, 산속 자연 풍경과 일몰을 즐겨보세요...</p>
+  <div class="slider-container">
+    <div class="slider" id="slider">
+      <img src="image/캠핑장.jpg" alt="캠핑장1" />
+      <img src="image/캠핑장2.jpg" alt="캠핑장2" />
+      <img src="image/모닥불.jpg" alt="모닥불" />
+      <img src="image/밤하늘_별.jpg" alt="별밤" />
+      <img src="image/저녁캠핑.jpg" alt="저녁" />
+    </div>
+    <div class="arrow left" onclick="prevSlide()">&#10094;</div>
+    <div class="arrow right" onclick="nextSlide()">&#10095;</div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="feature-box">
+    <h3>오션뷰 카라반</h3>
+    <p>산과 계곡을 바라보며 BBQ 가능한 전용 데크</p>
+  </div>
+  <div class="feature-box">
+    <h3>공용 샤워 & 취사장</h3>
+    <p>깨끗한 샤워실과 공용 주방 마련</p>
+  </div>
+  <div class="feature-box">
+    <h3>반려동물 동반 가능</h3>
+    <p>반려동물도 함께할 수 있는 일부 카라반</p>
+  </div>
+</section>
+
+<section id="reservation">
+  <button onclick="alert('예약 페이지로 이동할게요!')">지금 예약하기</button>
+</section>
+
+<footer>
+  <div style="display: flex; align-items: center; gap: 10px;">
+    <div>
+      <p style="margin: 0;">© 2025 Healing 마운틴 캠핑장 | 함경도 개마고원시 캠핑로 123</p>
+      <p style="margin: 0;">전화:(987)-1234-5678 | 이메일: info@Healing_Cam.kr</p>
+    </div>
+    <button id="openMapBtn" style="margin-left: 20px; padding: 8px 16px; font-size: 0.95rem; background: #087f23; color: white; border: none; border-radius: 6px; cursor: pointer;">지도 보기</button>
+  </div>
+  <div>
+    <a href="#">인스타그램</a>
+    <img src="image/인스타그램.jpg" width="22" height="22" alt="인스타그램 아이콘" style="border-radius: 10px;" />
+    <a href="#">페이스북</a> 
+    <img src="image/facebook.gif" width="22" height="22" alt="페이스북 아이콘" style="border-radius: 10px;" />
+  </div>
+</footer>
+
+<!-- 맵 모달 -->
+<div id="mapModal" style="display: none; position: fixed; z-index: 9999; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); justify-content: center; align-items: center;">
+  <div style="position: relative; background: white; border-radius: 12px; width: 90%; max-width: 800px; height: 450px; box-shadow: 0 0 20px rgba(0,0,0,0.3); overflow: hidden;">
+    <button id="closeMapBtn" style="position: absolute; top: 10px; right: 10px; background: #e74c3c; border: none; color: white; font-size: 1.2rem; border-radius: 50%; width: 32px; height: 32px; cursor: pointer; line-height: 1;">×</button>
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d193822.98804600557!2d126.8996508991934!3d40.619202825114115!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5fd2eda4819374eb%3A0x62aa9ebc8c7eba5c!2z6rCc66eI6rOg7JuQ!5e0!3m2!1sko!2skr!4v1757387269676!5m2!1sko!2skr" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+</div>
+
+<!-- 로그인/회원가입 모달 -->
+<div class="modal-overlay" id="authModal">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <div class="modal-tabs">
+      <button onclick="showTab('login')" id="loginTab" class="active">로그인</button>
+      <button onclick="showTab('signup')" id="signupTab">회원가입</button>
+    </div>
+    <div class="tab-content" id="loginForm">
+      <h3>로그인</h3>
+      <form onsubmit="validateLogin(event)">
+        <input type="text" placeholder="아이디" required />
+        <input type="password" placeholder="비밀번호" required />
+        <button type="submit">로그인</button>
+      </form>
+    </div>
+    <div class="tab-content" id="signupForm" style="display: none;">
+      <h3>회원가입</h3>
+      <form>
+        <input type="text" placeholder="이름" required />
+        <input type="email" placeholder="이메일" required />
+        <input type="password" placeholder="비밀번호" required />
+        <input type="password" placeholder="비밀번호 확인" required />
+        <button type="submit">회원가입</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="side-banner">
+  <a href="#notice"><i class="fas fa-bullhorn"></i> 공지사항</a>
+  <a href="#reservation-status"><i class="fas fa-calendar-check"></i> 예약현황</a>
+  <a href="#attractions"><i class="fas fa-map-marker-alt"></i> 주변관광지</a>
+  <a href="#board"><i class="fas fa-map-marker-alt"></i> 게시판</a>
+</div>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+<div class="side-panel-content">
+  <div class="panel-item" id="panel-notice">
+    <h3>📢 공지사항</h3>
+    <ul>
+      <li>10월 예약 마감 안내</li>
+      <li>겨울철 수도 사용 주의</li>
+      <li>반려동물 동반 안내</li>
+      <li>모닥불 이용 제한</li>
+    </ul>
+  </div>
+  <div class="panel-item" id="panel-reservation">
+    <h3>📅 예약현황</h3>
+    <p>현재 예약률: <strong>85%</strong></p>
+    <p>주말 예약은 빠르게 마감됩니다!</p>
+  </div>
+  <div class="panel-item" id="panel-attractions">
+    <h3>🌲 주변 관광지</h3>
+    <ul>
+      <li>개마고원 계곡 (차로 5분)</li>
+      <li>구룡폭포 (도보 15분)</li>
+      <li>힐링숲 트레킹 코스</li>
+    </ul>
+  </div>
+  <div class="panel-item" id="panel-board">
+    <h3>📝 게시판</h3>
+    <p>궁금한 점은 언제든 글을 남겨주세요.</p>
+    <ul>
+      <li><strong>홍길동:</strong> 난로 대여되나요?</li>
+      <li><strong>박영희:</strong> 바베큐 장비 있나요?</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+  // 맵 모달
+  const openBtn = document.getElementById("openMapBtn");
+  const closeBtn = document.getElementById("closeMapBtn");
+  const modal = document.getElementById("mapModal");
+  openBtn.addEventListener("click", () => { modal.style.display = "flex"; });
+  closeBtn.addEventListener("click", () => { modal.style.display = "none"; });
+  modal.addEventListener("click", (e) => { if(e.target === modal) modal.style.display = "none"; });
+
+  // 슬라이더
+  const slider = document.getElementById("slider");
+  const images = slider.querySelectorAll("img");
+  const imagesPerPage = 3;
+  let currentIndex = 0;
+  function updateSlider() {
+    const imageWidth = images[0].clientWidth;
+    slider.style.transform = `translateX(-${currentIndex * imageWidth}px)`;
+  }
+  function nextSlide() { if(currentIndex < images.length - imagesPerPage){ currentIndex++; updateSlider(); } }
+  function prevSlide() { if(currentIndex > 0){ currentIndex--; updateSlider(); } }
+  window.addEventListener("resize", updateSlider);
+  window.addEventListener("load", updateSlider);
+
+  // 로그인/회원가입 모달
+  function openModal(tab='login'){ document.getElementById("authModal").style.display="flex"; showTab(tab);}
+  function closeModal(){ document.getElementById("authModal").style.display="none"; }
+  function showTab(tab){
+    const loginTab=document.getElementById("loginTab");
+    const signupTab=document.getElementById("signupTab");
+    const loginForm=document.getElementById("loginForm");
+    const signupForm=document.getElementById("signupForm");
+    if(tab==="login"){ loginTab.classList.add("active"); signupTab.classList.remove("active"); loginForm.style.display="block"; signupForm.style.display="none";}
+    else{ loginTab.classList.remove("active"); signupTab.classList.add("active"); loginForm.style.display="none"; signupForm.style.display="block";}
+  }
+  function validateLogin(event){
+    event.preventDefault();
+    const inputs=document.querySelectorAll('#loginForm input');
+    const id=inputs[0].value;
+    const password=inputs[1].value;
+    if(id==="admin1" && password==="1234"){ alert("고객님, 환영합니다!"); closeModal();}
+    else{ alert("아이디 또는 비밀번호가 잘못됐습니다."); }
+  }
+
+  // 별
+  const starContainer=document.querySelector('.star-container');
+  const starCount=100;
+  for(let i=0;i<starCount;i++){
+    const star=document.createElement('div');
+    star.classList.add('star');
+    const size=Math.random()*2+1;
+    star.style.width=size+'px';
+    star.style.height=size+'px';
+    star.style.top=Math.random()*100+'vh';
+    star.style.left=Math.random()*100+'vw';
+    star.style.animationDuration=(Math.random()*2+0.8)+'s';
+    starContainer.appendChild(star);
+  }
+
+  // 사이드 배너
+  const sideBannerLinks=document.querySelectorAll('.side-banner a');
+  const sidePanel=document.querySelector('.side-panel-content');
+  const panelItems=document.querySelectorAll('.panel-item');
+  sideBannerLinks.forEach(link=>{
+    link.addEventListener('click',(e)=>{
+      e.preventDefault();
+      const href=link.getAttribute('href');
+      let panelId='';
+      if(href==='#notice') panelId='panel-notice';
+      else if(href==='#reservation-status') panelId='panel-reservation';
+      else if(href==='#attractions') panelId='panel-attractions';
+      else if(href==='#board') panelId='panel-board';
+      panelItems.forEach(item=>item.classList.remove('active'));
+      if(panelId){ document.getElementById(panelId).classList.add('active'); sidePanel.style.display='block'; }
+    });
+  });
+  document.addEventListener('click',(e)=>{
+    const isClickInside=e.target.closest('.side-panel-content')||e.target.closest('.side-banner');
+    if(!isClickInside) sidePanel.style.display='none';
+  });
+</script>
+
+</body>
+</html>
